@@ -16,7 +16,15 @@ The application is hosted on AWS and uses managed serverless services to provide
 
 
 
-![Study Tracker Screenshot](images/home.png)
+## 📸 Screenshots
+
+### Dashboard
+
+![Dashboard](images/dashboard.png)
+
+### Analytics
+
+![Analytics](images/analytics.png)
 
 ---
 
