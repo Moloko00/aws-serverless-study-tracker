@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Personal Study Tracker</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Blocking login/register screen. The app underneath stays hidden until
+       a valid session exists, so there's no way to glimpse anyone's data
+       without their email + password. -->
+  <div id="authOverlay" class="modal-overlay">
+    <div class="modal card">
+      <h2 id="authTitle">Log in</h2>
+      <p class="muted" id="authSubtitle">Log in to see your study progress on this device.</p>
+      <div class="session-form">
+        <label>
+          Email
+          <input type="email" id="authEmail" autocomplete="username" />
+        </label>
+        <label>
+          Password
+          <input type="password" id="authPassword" autocomplete="current-password" />
+        </label>
+        <p class="form-error" id="authError" role="alert"></p>
+        <button type="button" id="authSubmitBtn" class="btn">Log in</button>
+        <p class="muted" style="text-align:center;margin:0.5rem 0;">
+          <a href="#" id="authToggleLink">Need an account? Register</a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="app hidden" id="appRoot">
+    <header class="topbar">
+      <div>
+        <h1>Study Tracker</h1>
+        <p>Track your daily and weekly learning progress.</p>
+      </div>
+      <div class="header-actions">
+        <span id="syncStatus" class="muted sync-status">🔄 Connecting…</span>
+        <span id="authUserEmail" class="muted sync-status"></span>
+        <button id="logoutBtn" class="btn small secondary">Log out</button>
+        <button id="themeToggle" class="btn secondary" aria-label="Toggle theme">🌙 Dark mode</button>
+      </div>
+    </header>
+
+    <section class="card live-card">
+      <div class="section-head">
+        <h2>⏱ Live Study Session</h2>
+        <span id="liveStatus" class="muted">Not started</span>
+      </div>
+      <div class="live-body">
+        <div class="live-display" id="liveDisplay">00:00:00</div>
+        <div class="live-inputs">
+          <label>
+            Subject
+            <input type="text" id="liveSubject" list="subjectOptions" placeholder="Type any subject…" />
+          </label>
+          <label>
+            Topic
+            <input type="text" id="liveTopic" placeholder="e.g. linear algebra" />
+          </label>
+        </div>
+        <div class="live-controls">
+          <button id="liveStartBtn" class="btn">▶ Start</button>
+          <button id="livePauseBtn" class="btn secondary" disabled>⏸ Pause</button>
+          <button id="liveFinishBtn" class="btn" disabled>✔ Finish &amp; Save</button>
+          <button id="liveDiscardBtn" class="btn secondary" disabled>✕ Discard</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="dashboard-grid">
+      <article class="card stat-card">
+        <h2>Today</h2>
+        <p class="stat-value" id="todayHours">0.0h</p>
+      </article>
+      <article class="card stat-card">
+        <h2>This Week</h2>
+        <p class="stat-value" id="weekHours">0.0h</p>
+      </article>
+      <article class="card stat-card">
+        <h2>Average / Day</h2>
+        <p class="stat-value" id="avgHours">0.0h</p>
+      </article>
+      <article class="card stat-card">
+        <h2>Best Day (Week)</h2>
+        <p class="stat-value" id="bestDay">-</p>
+      </article>
+      <article class="card stat-card">
+        <h2>Most Studied Subject</h2>
+        <p class="stat-value" id="mostSubject">-</p>
+      </article>
+      <article class="card stat-card">
+        <h2>Total Sessions</h2>
+        <p class="stat-value" id="totalSessions">0</p>
+      </article>
+    </section>
+
+    <section class="card goal-card">
+      <div class="goal-head">
+        <h2>Daily Goal Progress (7h)</h2>
+        <span id="goalText">0%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="goalBar"></div>
+      </div>
+      <p id="goalStatus" class="muted">Keep going—you can do it.</p>
+      <p id="streak" class="streak">🔥 Streak: 0 days</p>
+    </section>
+
+    <section class="two-col">
+      <article class="card">
+        <h2>Study Time</h2>
+        <h3>Daily Hours (Last 7 Days)</h3>
+        <svg id="dailyBarChart" class="bar-chart" viewBox="0 0 320 140" preserveAspectRatio="xMidYMid meet"></svg>
+        <h3>Weekly Hours (Last 6 Weeks)</h3>
+        <svg id="weeklyBarChart" class="bar-chart" viewBox="0 0 320 140" preserveAspectRatio="xMidYMid meet"></svg>
+      </article>
+
+      <article class="card">
+        <h2>Subject Distribution</h2>
+        <div class="pie-wrap">
+          <svg id="subjectPieChart" class="pie-chart" viewBox="0 0 200 200"></svg>
+          <ul id="pieLegend" class="pie-legend"></ul>
+        </div>
+      </article>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <h2>Study Sessions</h2>
+        <label class="filter">
+          Filter by subject
+          <select id="subjectFilter">
+            <option value="All">All</option>
+          </select>
+        </label>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Subject</th>
+              <th>Topic</th>
+              <th>Time</th>
+              <th>Duration</th>
+              <th>Notes</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="sessionTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Weekly Summary by Subject</h2>
+      <ul id="weeklySummary" class="summary-list"></ul>
+    </section>
+  </div>
+
+  <!-- Edit-only modal: opened from the "Edit" button in the Study Sessions log.
+       Not used for adding sessions anymore — the live stopwatch handles that. -->
+  <div id="editModal" class="modal-overlay hidden">
+    <div class="modal card">
+      <div class="section-head">
+        <h2>Edit Session</h2>
+        <button type="button" id="editCloseBtn" class="btn small secondary" aria-label="Close">✕</button>
+      </div>
+      <form id="sessionForm" class="session-form">
+        <label>
+          Subject
+          <input type="text" name="subject" list="subjectOptions" required placeholder="e.g. Mathematics" />
+        </label>
+        <label>
+          Topic Covered
+          <input type="text" name="topic" placeholder="e.g. linear algebra" required />
+        </label>
+        <label>
+          Date
+          <input type="date" name="date" required />
+        </label>
+        <div class="time-row">
+          <label>
+            Start Time
+            <input type="time" name="startTime" required />
+          </label>
+          <label>
+            End Time
+            <input type="time" name="endTime" required />
+          </label>
+        </div>
+        <label>
+          Notes (optional)
+          <textarea name="notes" rows="3" placeholder="What did you focus on?"></textarea>
+        </label>
+        <input type="hidden" name="editingId" value="" />
+        <p class="form-error" id="formError" role="alert"></p>
+        <div class="live-controls">
+          <button type="submit" class="btn">Update Session</button>
+          <button type="button" id="editCancelBtn" class="btn secondary">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <datalist id="subjectOptions"></datalist>
+
+  <script src="script.js"></script>
+</body>
+</html>
