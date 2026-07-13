@@ -1,58 +1,56 @@
 # AWS Serverless Study Tracker
 
-A cloud-based study tracker that helps users record and synchronize their study progress across multiple devices using a serverless AWS architecture.
+A cloud-based study tracker that helps users record, organize, and synchronize their study progress across multiple devices using a modern serverless AWS architecture.
 
-The application is hosted on AWS and uses managed serverless services to provide authentication, data synchronization, and secure content delivery.
-
----
-
-## Live Demo
-
-🌐 https://d2se82bx6vmdsi.cloudfront.net
+The application demonstrates how AWS managed services can be combined to build a scalable, secure, and cost-effective web application without managing traditional servers.
 
 ---
 
-# Preview
+# 🌐 Live Demo
 
+https://d2se82bx6vmdsi.cloudfront.net
 
+---
 
-## 📸 Screenshots
+# 📸 Screenshots
 
-### Dashboard
+## Dashboard
 
 ![Dashboard](images/dashboard.png)
 
-### Analytics
+## Analytics
 
 ![Analytics](images/analytics.png)
 
 ---
 
-# Features
+# ✨ Features
 
-- 📚 Track study sessions
-- ☁️ Synchronize study data across multiple devices
-- 🔐 Secure user authentication with Amazon Cognito
-- ⚡ Serverless backend using AWS Lambda
-- 💾 Persistent cloud storage with DynamoDB
-- 🌍 Fast global content delivery using Amazon CloudFront
-- 📱 Responsive interface
+- Track study sessions
+- Synchronize study progress across multiple devices
+- Secure authentication with Amazon Cognito
+- Serverless backend powered by AWS Lambda
+- Cloud data storage using Amazon DynamoDB
+- Fast global content delivery through Amazon CloudFront
+- Daily and weekly study analytics
+- Subject distribution charts
+- Dark and Light mode
 
 ---
 
-# Architecture
+# 🏗 Architecture
 
 ```
-                    Users
+                   Users
                       │
                       ▼
              Amazon CloudFront
                       │
                       ▼
-         Amazon S3 (Static Frontend)
+          Amazon S3 Static Website
                       │
                       ▼
-           Amazon API Gateway
+            Amazon API Gateway
                       │
                       ▼
                AWS Lambda
@@ -61,12 +59,28 @@ The application is hosted on AWS and uses managed serverless services to provide
             Amazon DynamoDB
                       │
                       ▼
-          Amazon Cognito (Authentication)
+          Amazon Cognito
+        (Authentication)
 ```
 
 ---
 
-# Technologies
+# ☁ AWS Services
+
+| Service | Purpose |
+|----------|---------|
+| Amazon S3 | Hosts the frontend |
+| Amazon CloudFront | Secure global content delivery |
+| Amazon API Gateway | Exposes REST API endpoints |
+| AWS Lambda | Executes backend logic |
+| Amazon DynamoDB | Stores synchronized study data |
+| Amazon Cognito | Handles user authentication |
+| Terraform | Provisions cloud infrastructure |
+| AWS CLI | Deployment and management |
+
+---
+
+# 💻 Technologies
 
 ### Frontend
 
@@ -74,7 +88,7 @@ The application is hosted on AWS and uses managed serverless services to provide
 - CSS3
 - JavaScript
 
-### AWS
+### Cloud
 
 - Amazon S3
 - Amazon CloudFront
@@ -95,49 +109,24 @@ The application is hosted on AWS and uses managed serverless services to provide
 
 ---
 
-# Project Structure
+# 📁 Project Structure
 
 ```
 aws-serverless-study-tracker/
 
-│
 ├── frontend/
-│   ├── index.html
-│   ├── script.js
-│   └── styles.css
-│
-├── lambda/
-│   └── index.mjs
-│
 ├── infra/
-│   ├── main.tf
-│   ├── variables.tf
-│   └── .terraform.lock.hcl
-│
+├── lambda/
+├── images/
 ├── DEPLOY.md
 └── README.md
 ```
 
 ---
 
-# AWS Services Used
+# 🚀 Deployment
 
-| Service | Purpose |
-|----------|---------|
-| Amazon S3 | Hosts the static frontend |
-| Amazon CloudFront | Secure HTTPS delivery and global content caching |
-| Amazon API Gateway | Exposes REST endpoints |
-| AWS Lambda | Executes backend logic |
-| Amazon DynamoDB | Stores synchronized study data |
-| Amazon Cognito | User authentication |
-| Terraform | Infrastructure as Code |
-| AWS CLI | Deployment and configuration |
-
----
-
-# Deployment
-
-The infrastructure is deployed using Terraform.
+Infrastructure is provisioned using Terraform.
 
 ```bash
 terraform init
@@ -145,67 +134,41 @@ terraform plan
 terraform apply
 ```
 
-The frontend is hosted on Amazon S3 and delivered securely through Amazon CloudFront.
+The frontend is hosted on Amazon S3 and distributed globally through Amazon CloudFront.
 
 ---
 
-# Development Approach
+# 📚 What I Learned
 
-This project was developed using **AI-assisted software development**.
+This project provided practical experience with:
 
-AI assisted with generating portions of the frontend and Terraform infrastructure. I was responsible for:
-
-- defining the project requirements
-- configuring AWS resources
-- deploying the infrastructure
-- debugging deployment issues
-- configuring CloudFront, S3, Cognito, API Gateway, Lambda, and DynamoDB
-- validating the application
-- maintaining the project
-
-This repository also serves as my long-term learning project as I continue improving my understanding of AWS, Terraform, and Infrastructure as Code.
-
----
-
-# What I Learned
-
-Through this project I gained practical experience with:
-
-- Deploying serverless applications on AWS
-- Hosting static websites using Amazon S3
-- Delivering content through Amazon CloudFront
-- Infrastructure as Code using Terraform
-- User authentication with Amazon Cognito
-- Building APIs using API Gateway and Lambda
-- Cloud-based data storage with DynamoDB
-- Version control using Git and GitHub
-- Debugging real AWS deployment issues
+- Deploying a complete serverless application on AWS
+- Hosting static websites with Amazon S3
+- Configuring Amazon CloudFront
+- Building REST APIs with API Gateway
+- Developing backend services using AWS Lambda
+- Implementing authentication with Amazon Cognito
+- Storing application data in Amazon DynamoDB
+- Managing cloud infrastructure using Terraform
+- Using Git and GitHub for version control
+- Troubleshooting real-world cloud deployment issues
 
 ---
 
-# Future Improvements
+# 🔮 Future Improvements
 
-- Custom domain
-- AWS Certificate Manager
+- Custom domain name
+- AWS Certificate Manager (ACM)
 - CI/CD with GitHub Actions
 - CloudWatch monitoring
 - Terraform modules
-- Automated testing
 - Mobile application
-- Analytics dashboard
-- Infrastructure refactoring
+- Enhanced analytics dashboard
+- Offline support
 
 ---
 
-# Repository
-
-This project is actively maintained and will continue evolving as I improve my cloud engineering skills.
-
-Contributions, suggestions, and feedback are welcome.
-
----
-
-# Author
+# 👨‍💻 Author
 
 **Moloko**
 
