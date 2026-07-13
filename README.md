@@ -14,7 +14,7 @@ The application is hosted on AWS and uses managed serverless services to provide
 
 # Preview
 
-> *(Add one or two screenshots here after taking them.)*
+
 
 ![Study Tracker Screenshot](images/home.png)
 
